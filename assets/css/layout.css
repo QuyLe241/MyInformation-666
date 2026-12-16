@@ -1,0 +1,396 @@
+/* =========================================================
+   layout.css — khung trang: header, menu, hero, section, footer
+   Mobile-first: viết cho điện thoại trước, máy tính bổ sung
+   trong các khối @media (min-width: ...).
+   ========================================================= */
+
+/* ---------- Header ---------- */
+/* Header trong suốt, nằm đè lên phần đầu trang (hero / cv) */
+.site-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  height: var(--header-h);
+}
+
+.site-header__inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.brand,
+.site-header__actions {
+  position: relative;
+  z-index: 2; /* nổi trên lớp menu điện thoại */
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 2px; /* sát nhau để đọc liền thành "NQTech" */
+  font-weight: 600;
+  margin-right: auto;
+}
+
+.brand__logo {
+  width: 40px;
+  height: 40px;
+}
+
+/* Chữ "Tech" của logo NQTech v1 */
+.brand__tech {
+  font-family: "Space Grotesk", var(--font);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: #16a34a;
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-toggle {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+
+/* 3 gạch → dấu X: gạch giữa mờ đi, hai gạch ngoài xoay 45° */
+.nav-toggle__bar {
+  position: absolute;
+  left: 11px;
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 0.3s ease, opacity 0.2s ease;
+}
+
+.nav-toggle__bar:nth-child(1) { top: 14px; }
+.nav-toggle__bar:nth-child(2) { top: 20px; }
+.nav-toggle__bar:nth-child(3) { top: 26px; }
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* Menu điện thoại: phủ toàn màn hình, logo và nút vẫn nổi bên trên */
+.site-nav {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: calc(var(--header-h) + 20px) var(--gutter) 28px;
+  background: var(--bg-deep);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+}
+
+.site-nav.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.site-nav__list {
+  display: flex;
+  flex-direction: column;
+}
+
+.site-nav__list a {
+  display: block;
+  padding: 14px 0;
+  font-size: 22px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--line);
+}
+
+.site-nav__list a[aria-current="page"] {
+  color: var(--green);
+}
+
+/* Máy tính: menu nằm ngang trong header */
+@media (min-width: 821px) {
+  .nav-toggle {
+    display: none;
+  }
+
+  .site-nav {
+    position: static;
+    height: auto;
+    overflow: visible;
+    flex-direction: row;
+    align-items: center;
+    padding: 0;
+    background: none;
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+    transition: none;
+  }
+
+  .site-nav .social-list {
+    display: none;
+  }
+
+  .site-nav__list {
+    flex-direction: row;
+    gap: 4px;
+  }
+
+  .site-nav__list a {
+    position: relative;
+    padding: 8px 12px;
+    font-size: 15px;
+    border: 0;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+
+  .site-nav__list a::after {
+    content: "";
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 2px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--blue), var(--cyan));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .site-nav__list a:hover,
+  .site-nav__list a[aria-current="page"] {
+    color: var(--ink);
+  }
+
+  .site-nav__list a:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-top: var(--header-h); /* chừa chỗ cho header trong suốt */
+  background: linear-gradient(115deg, var(--bg-deep) 0%, #072692 70%, var(--blue) 100%);
+}
+
+/* Đáy phần giới thiệu chuyển dần sang màu nền vũ trụ của phần NQTech bên dưới */
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(220px, 34vh, 340px);
+  pointer-events: none;
+  background: linear-gradient(
+    rgba(2, 1, 15, 0) 0%,
+    rgba(2, 1, 15, 0.18) 25%,
+    rgba(2, 1, 15, 0.45) 50%,
+    rgba(2, 1, 15, 0.78) 75%,
+    #02010f 100%
+  );
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 32px;
+  padding-block: 48px 64px;
+}
+
+.hero__hello {
+  font-size: clamp(18px, 4vw, 24px);
+  font-weight: 600;
+  color: var(--blue-soft);
+}
+
+.hero__name {
+  margin-top: 6px;
+  min-height: 1.15em; /* tránh nhảy khung khi gõ chữ */
+  font-size: clamp(34px, 8vw, 60px);
+  color: var(--green);
+  letter-spacing: -0.5px;
+}
+
+.hero__caret {
+  display: inline-block;
+  width: 3px;
+  height: 0.9em;
+  margin-left: 4px;
+  vertical-align: -0.08em;
+  background: var(--cyan);
+  animation: blink 1s steps(1) infinite;
+}
+
+.hero__role {
+  margin-top: 16px;
+  max-width: 34ch;
+  font-size: 17px;
+  color: var(--muted);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.hero__text .social-list {
+  margin-top: 28px;
+}
+
+.hero__art {
+  display: grid;
+  place-items: center;
+}
+
+@media (min-width: 821px) {
+  .hero__inner {
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    min-height: calc(92vh - var(--header-h));
+    padding-block: 64px;
+  }
+}
+
+/* ---------- Section chung ---------- */
+.section {
+  padding-block: clamp(56px, 9vw, 96px);
+}
+
+.section--alt {
+  background: var(--bg-alt);
+}
+
+.section__head {
+  margin-bottom: 32px;
+}
+
+.section__title {
+  font-size: clamp(30px, 5vw, 42px);
+}
+
+.section__title::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 4px;
+  margin-top: 12px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--blue), var(--cyan));
+}
+
+.section__lead {
+  margin-top: 14px;
+  color: var(--muted);
+  max-width: 60ch;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--bg-deep);
+  border-top: 1px solid var(--line);
+  padding-top: 48px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.site-footer--slim {
+  padding-top: 0;
+}
+
+.site-footer__grid {
+  display: grid;
+  gap: 32px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.site-footer__about {
+  grid-column: 1 / -1;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+}
+
+.site-footer__about .social-list {
+  margin-top: 10px;
+}
+
+.site-footer__name {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.site-footer__title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+
+.site-footer__list li + li,
+.site-footer__list + .site-footer__list {
+  margin-top: 8px;
+}
+
+.site-footer__list a:hover {
+  color: var(--cyan);
+}
+
+.site-footer__list .is-empty {
+  opacity: 0.5; /* link chưa có địa chỉ */
+}
+
+.site-footer__copy {
+  padding-block: 24px;
+  margin-top: 40px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.site-footer--slim .site-footer__copy {
+  margin-top: 0;
+  border-top: 0;
+}
+
+@media (min-width: 821px) {
+  .site-footer__grid {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+
+  .site-footer__about {
+    grid-column: auto;
+  }
+}

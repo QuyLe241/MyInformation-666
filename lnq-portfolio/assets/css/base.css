@@ -1,0 +1,131 @@
+/* =========================================================
+   base.css — biến màu, reset, chữ, tiện ích chung
+   Đổi màu cả trang: chỉ cần sửa các biến trong :root
+   ========================================================= */
+:root {
+  /* Màu nền (giữ tông xanh đậm của bản cũ) */
+  --bg-deep: #020024;
+  --bg: #04103f;
+  --bg-alt: #061654;
+  --bg-card: #0a1f6e;
+  --bg-card-hover: #0d2a8f;
+
+  /* Màu nhấn */
+  --blue: #0452f5;
+  --blue-soft: #468ff4;
+  --cyan: #34ffea;
+  --green: #46fcb0;
+
+  /* Chữ & viền */
+  --ink: #e3edf7;
+  --muted: #a9bce0;
+  --line: rgba(255, 255, 255, 0.12);
+
+  /* Kích thước */
+  --max: 1180px;
+  --gutter: clamp(16px, 4vw, 32px);
+  --radius: 16px;
+  --header-h: 68px;
+
+  --font: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: dark;
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 12px);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font: 16px/1.6 var(--font);
+  color: var(--ink);
+  background: var(--bg);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.menu-open {
+  overflow: hidden; /* khoá cuộn khi mở menu điện thoại */
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+h1, h2, h3 {
+  line-height: 1.1;
+  font-weight: 800;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Tiện ích ---------- */
+.container {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Tắt hiệu ứng chuyển động nếu người dùng yêu cầu */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lê Nhất Quý — Web Developer</title>
+    <meta name="description" content="Portfolio của Lê Nhất Quý — Front-end Web Developer." />
+    <meta name="theme-color" content="#030b33" />
+    <!-- Bật màn chào mỗi lần mở trang (bỏ qua khi vừa quay lại từ trang CV,
+         hoặc khi người xem đã tắt chuyển động trong máy) -->
+    <script>
+      document.documentElement.classList.add("js"); // bật hiệu ứng hiện dần (reveal.js)
+      (function () {
+        var fromCv = /\/cv\//.test(document.referrer);
+        if (!fromCv && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          document.documentElement.classList.add("has-intro");
+        }
+      })();
+    </script>
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="assets/img/favicon.png" type="image/png" sizes="64x64" />
+
+    <!-- Font hỗ trợ tiếng Việt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+
+    <!-- CSS: base → layout → components (thứ tự quan trọng) -->
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/layout.css" />
+    <link rel="stylesheet" href="assets/css/components.css" />
+    <link rel="stylesheet" href="assets/css/cosmos.css" />
+    <link rel="stylesheet" href="assets/css/about.css" />
+    <link rel="stylesheet" href="assets/css/intro.css" />
+  </head>
+
+  <body data-title-key="meta.title">
+    <!-- ================= MÀN CHÀO (intro.js) ================= -->
+    <div class="intro" aria-live="polite">
+      <canvas class="intro__stars" aria-hidden="true"></canvas>
+      <div class="intro__stage">
+        <p class="intro__text intro__hello">HELLO</p>
+        <div class="intro__text intro__welcome">
+          <span class="intro__logo">
+            <img src="assets/img/logo-mark.svg" alt="" width="110" height="110" />
+            <span>Tech</span>
+          </span>
+          <small>WELCOME TO</small>
+          <span class="intro__brand">NQTECH</span>
+        </div>
+      </div>
+      <button class="intro__skip" type="button" data-i18n="intro.skip">Skip</button>
+    </div>
+
+    <!-- ================= HEADER ================= -->
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="#top" aria-label="NQTech — Lê Nhất Quý">
+          <img class="brand__logo" src="assets/img/logo-mark.svg" alt="" width="40" height="40" />
+          <span class="brand__tech">Tech</span>
+        </a>
+
+        <nav class="site-nav" id="site-nav">
+          <ul class="site-nav__list">
+            <li><a href="#top" data-i18n="nav.home">Home</a></li>
+            <li><a href="#about" data-i18n="nav.about">About</a></li>
+            <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+            <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
+            <li><a href="cv/index.html" data-i18n="nav.cv">My CV</a></li>
+          </ul>
+          <ul class="social-list" data-socials></ul>
+        </nav>
+
+        <div class="site-header__actions">
+          <button class="lang-switch" type="button">
+            <img src="assets/img/flags/vn.png" alt="" width="24" height="16" />
+            <span data-i18n="lang.label">Tiếng Việt</span>
+          </button>
+          <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" data-i18n-aria="nav.menu">
+            <span class="nav-toggle__bar"></span>
+            <span class="nav-toggle__bar"></span>
+            <span class="nav-toggle__bar"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ================= HERO ================= -->
+      <section class="hero" id="top">
+        <div class="hero__dots" aria-hidden="true"></div>
+        <div class="container hero__inner">
+          <div class="hero__text" data-reveal-stagger>
+            <p class="hero__hello" data-i18n="hero.hello">Hello, I am</p>
+            <h1 class="hero__name">
+              <span class="sr-only">Lê Nhất Quý</span>
+              <span class="hero__typed" data-typed aria-hidden="true">LE NHAT QUY</span><span class="hero__caret" aria-hidden="true"></span>
+            </h1>
+            <p class="hero__role" data-i18n="hero.role">Front-end web developer · Ho Chi Minh City, Vietnam</p>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="#projects" data-i18n="hero.ctaProjects">See my projects</a>
+              <!-- Link lấy từ SITE.profile.ecosystemUrl trong data.js -->
+              <a class="btn btn--ghost" data-ecosystem data-i18n="hero.ecosystem">Go to NQTech ecosystem</a>
+            </div>
+            <ul class="social-list social-list--lg" data-socials></ul>
+          </div>
+
+          <div class="hero__art" aria-hidden="true" data-reveal="zoom">
+            <div class="orb">
+              <span class="orb__ring"></span>
+              <span class="orb__ring orb__ring--2"></span>
+              <span class="orb__planet"></span>
+              <span class="orb__text">NQTech</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= VŨ TRỤ NQTECH (cosmos.js) =================
+           Hệ mặt trời đang quay + 3 thẻ ngôi sao, cuộn bình thường. -->
+      <section class="cosmos" id="universe" aria-labelledby="cosmos-title">
+        <canvas class="cosmos__sky" aria-hidden="true"></canvas>
+        <div class="container cosmos__inner">
+          <header class="cosmos__head" data-reveal>
+            <h2 class="cosmos__title" id="cosmos-title" data-i18n="cosmos.title">NQTech universe</h2>
+            <p class="cosmos__lead" data-i18n="cosmos.lead">Every star is a website waiting to be explored.</p>
+          </header>
+
+          <!-- Hệ mặt trời: quỹ đạo và hành tinh do cosmos.js vẽ -->
+          <div class="system" data-reveal="zoom">
+            <div class="system__sun" aria-hidden="true"></div>
+            <div class="system__orbits" data-cosmos-orbits></div>
+          </div>
+
+          <!-- 3 ngôi sao (lấy từ SITE.cosmos trong data.js) -->
+          <ul class="cosmos__scenes" data-cosmos-scenes data-reveal-stagger></ul>
+        </div>
+      </section>
+
+      <!-- ================= VỀ TÔI =================
+           Phần đầu: giới thiệu + thông tin. Bên dưới là 2 cảnh vẽ làm nền
+           toàn chiều ngang (assets/img/about/*.svg), chữ nằm trên bầu trời. -->
+      <section class="about" id="about">
+        <div class="container about__intro">
+          <header class="section__head" data-reveal>
+            <h2 class="section__title" data-i18n="about.title">About me</h2>
+            <p class="section__lead about__lead" data-i18n="about.lead">I'm Lê Nhất Quý, founder of NQTech.</p>
+          </header>
+
+          <ul class="about-facts" data-reveal-stagger>
+            <li>
+              <span class="about-facts__icon" data-icon="spark"></span>
+              <span><small data-i18n="about.roleLabel">Role</small><strong data-i18n="about.role">Founder of NQTech</strong></span>
+            </li>
+            <li>
+              <span class="about-facts__icon" data-icon="cap"></span>
+              <span><small data-i18n="about.degreeLabel">Degree</small><strong data-i18n="about.degree">Bachelor of Information Technology</strong></span>
+            </li>
+            <li>
+              <span class="about-facts__icon" data-icon="shield"></span>
+              <span><small data-i18n="about.majorLabel">Major</small><strong data-i18n="about.major">Information Security – Cybersecurity</strong></span>
+            </li>
+            <li>
+              <span class="about-facts__icon" data-icon="pin"></span>
+              <span><small data-i18n="about.studyLabel">Studied in</small><strong data-i18n="about.study">Ho Chi Minh City</strong></span>
+            </li>
+            <li>
+              <span class="about-facts__icon" data-icon="home"></span>
+              <span><small data-i18n="about.hometownLabel">Hometown</small><strong data-i18n="about.hometown">Tây Ninh</strong></span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Cảnh TP. Hồ Chí Minh làm nền, chữ bên trái -->
+        <article class="scene-band scene-band--city">
+          <img class="scene-band__bg" src="assets/img/about/ho-chi-minh.svg" width="1600" height="620"
+               loading="lazy" alt="" data-i18n-alt="about.city.alt" />
+          <div class="container scene-band__inner">
+            <div class="scene-band__text" data-reveal>
+              <p class="scene-band__tag" data-i18n="about.city.tag">Where I studied</p>
+              <h3 class="scene-band__title" data-i18n="about.city.title">Ho Chi Minh City</h3>
+              <p data-i18n="about.city.text">A young, vibrant and beautiful city.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Cảnh Tây Ninh làm nền, chữ bên phải -->
+        <article class="scene-band scene-band--home">
+          <img class="scene-band__bg" src="assets/img/about/tay-ninh.svg" width="1600" height="620"
+               loading="lazy" alt="" data-i18n-alt="about.home.alt" />
+          <div class="container scene-band__inner">
+            <div class="scene-band__text" data-reveal>
+              <p class="scene-band__tag" data-i18n="about.home.tag">My hometown</p>
+              <h3 class="scene-band__title" data-i18n="about.home.title">Tây Ninh</h3>
+              <p data-i18n="about.home.text">A beautiful land.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ================= DỰ ÁN ================= -->
+      <section class="section" id="projects">
+        <div class="container">
+          <header class="section__head" data-reveal>
+            <h2 class="section__title" data-i18n="projects.title">Projects</h2>
+            <p class="section__lead" data-i18n="projects.lead">Websites I have built and deployed.</p>
+          </header>
+          <!-- Nội dung lấy từ SITE.projects trong data.js -->
+          <ul class="project-grid" data-projects data-reveal-stagger></ul>
+        </div>
+      </section>
+
+      <!-- ================= KỸ NĂNG ================= -->
+      <section class="section section--alt" id="skills">
+        <div class="container">
+          <header class="section__head" data-reveal>
+            <h2 class="section__title" data-i18n="skills.title">Skills</h2>
+            <p class="section__lead" data-i18n="skills.lead">Tools and technologies I work with.</p>
+          </header>
+
+          <div class="tabs" role="tablist" data-reveal>
+            <button class="tab" role="tab" aria-selected="true" data-skill-filter="all" data-i18n="skills.tab.all">All</button>
+            <button class="tab" role="tab" aria-selected="false" data-skill-filter="frontend" data-i18n="skills.tab.frontend">Front-end</button>
+            <button class="tab" role="tab" aria-selected="false" data-skill-filter="tools" data-i18n="skills.tab.tools">Tools</button>
+            <button class="tab" role="tab" aria-selected="false" data-skill-filter="backend" data-i18n="skills.tab.backend">Back-end</button>
+          </div>
+
+          <!-- Nội dung lấy từ SITE.skills trong data.js -->
+          <ul class="skill-grid" data-skills data-reveal-stagger></ul>
+          <p class="skills-note" data-skills-note data-i18n="skills.learning" hidden>Currently learning.</p>
+
+          <!-- IT Support & An ninh mạng (lấy từ SITE.itSkills trong data.js) -->
+          <header class="it-skills__head" data-reveal>
+            <h3 class="it-skills__title" data-i18n="skills.itTitle">IT Support &amp; Cybersecurity</h3>
+            <p class="section__lead" data-i18n="skills.itLead">Systems, networking and security knowledge.</p>
+          </header>
+          <ul class="it-skills" data-it-skills data-reveal-stagger></ul>
+        </div>
+
+        <!-- Slider logo chạy vô tận -->
+        <div class="marquee" aria-label="Tech stack" data-reveal>
+          <ul class="marquee__track" data-marquee></ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="site-footer">
+      <div class="container site-footer__grid" data-reveal-stagger>
+        <div class="site-footer__about">
+          <p class="site-footer__name">Lê Nhất Quý</p>
+          <p data-i18n="footer.location">Ho Chi Minh City, Vietnam</p>
+          <ul class="social-list" data-socials></ul>
+        </div>
+        <div>
+          <h2 class="site-footer__title" data-i18n="footer.links">Links</h2>
+          <!-- Nội dung lấy từ SITE.footerLinks trong data.js -->
+          <ul class="site-footer__list" data-footer-links></ul>
+        </div>
+        <div>
+          <h2 class="site-footer__title" data-i18n="footer.projects">Projects</h2>
+          <ul class="site-footer__list" data-footer-projects></ul>
+        </div>
+      </div>
+      <p class="container site-footer__copy">© <span data-year></span> Lê Nhất Quý</p>
+    </footer>
+
+    <button class="back-to-top" type="button" data-icon="arrowUp" data-i18n-aria="top"></button>
+
+    <!-- JS: icons → data → i18n → app (khung) → home → cosmos → reveal → intro -->
+    <script src="assets/js/icons.js"></script>
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/i18n.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/home.js"></script>
+    <script src="assets/js/cosmos.js"></script>
+    <script src="assets/js/reveal.js"></script>
+    <script src="assets/js/intro.js"></script>
+  </body>
+</html>

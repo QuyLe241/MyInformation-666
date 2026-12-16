@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180">
+  <!-- Logo SQL (tự vẽ): biểu tượng cơ sở dữ liệu + chữ SQL -->
+  <rect width="240" height="180" fill="#0f2f5c"/>
+  <g fill="none" stroke="#5fd0ff" stroke-width="7">
+    <ellipse cx="70" cy="52" rx="34" ry="12"/>
+    <path d="M36 52v76c0 6.6 15.2 12 34 12s34-5.4 34-12V52"/>
+    <path d="M36 77c0 6.6 15.2 12 34 12s34-5.4 34-12M36 103c0 6.6 15.2 12 34 12s34-5.4 34-12"/>
+  </g>
+  <text x="122" y="112" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="52" font-weight="800" fill="#ffffff">SQL</text>
+</svg>

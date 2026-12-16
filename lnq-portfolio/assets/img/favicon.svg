@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -8 144 144">
+  <!-- Favicon NQTech v1: biểu tượng trên nền xanh đêm -->
+  <rect x="0" y="-8" width="144" height="144" rx="32" fill="#0B1530"/>
+  <g transform="translate(4 6) scale(0.94)">
+    <circle cx="60" cy="56" r="40" fill="none" stroke="#16A34A" stroke-width="12"/>
+    <path d="M47 72 V40 L73 72 V40" fill="none" stroke="#16A34A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M80.00 90.00 C82.40 88.40 87.60 80.80 92.00 82.00 C96.40 83.20 96.12 97.78 102.00 96.00 C107.88 94.22 114.92 80.73 121.38 73.09" fill="none" stroke="#16A34A" stroke-width="12" stroke-linecap="round"/>
+    <path d="M131.85 60.72 L132.38 82.39 L110.39 63.79 Z" fill="#16A34A" stroke="#16A34A" stroke-width="2.5" stroke-linejoin="round"/>
+  </g>
+</svg>

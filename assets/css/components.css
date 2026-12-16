@@ -1,0 +1,606 @@
+/* =========================================================
+   components.css — các khối giao diện tái sử dụng
+   nút, mạng xã hội, đổi ngôn ngữ, quả cầu hero, chấm sáng,
+   thẻ dự án, tab, thẻ kỹ năng, slider logo, nút về đầu trang
+   ========================================================= */
+
+/* ---------- Nút ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 22px;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.btn--primary {
+  background: var(--cyan);
+  color: #02123a;
+}
+
+.btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(52, 255, 234, 0.35);
+}
+
+.btn--ghost {
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+}
+
+.btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Nút chưa có link (ví dụ hệ sinh thái NQTech khi ecosystemUrl còn trống) */
+.btn[aria-disabled="true"] {
+  cursor: default;
+}
+
+/* ---------- Mạng xã hội ---------- */
+.social-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.social-list a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  transition: color 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.social-list a:hover {
+  color: var(--cyan);
+  border-color: var(--cyan);
+  transform: translateY(-2px);
+}
+
+.social-list svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ---------- Nút đổi ngôn ngữ ---------- */
+.lang-switch {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  color: var(--cyan);
+  font-size: 14px;
+  font-weight: 600;
+  transition: box-shadow 0.3s;
+}
+
+/* Vệt sáng chạy (giữ từ bản cũ) */
+.lang-switch::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--cyan));
+  animation: sweep 2s linear infinite;
+}
+
+.lang-switch:hover {
+  box-shadow: 0 0 0 4px rgba(0, 255, 128, 0.18);
+}
+
+.lang-switch img {
+  width: 24px;
+  height: 16px;
+  object-fit: cover;
+  border-radius: 3px;
+}
+
+@media (max-width: 420px) {
+  .lang-switch span {
+    display: none; /* điện thoại nhỏ: chỉ hiện cờ */
+  }
+}
+
+/* ---------- Quả cầu NQTech ở hero ---------- */
+.orb {
+  position: relative;
+  width: min(72vw, 380px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+
+.orb::before {
+  content: "";
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #1b5cff 0%, #072692 45%, var(--bg-deep) 100%);
+  box-shadow: 0 0 60px rgba(52, 255, 234, 0.35), inset 0 0 40px rgba(52, 255, 234, 0.25);
+}
+
+.orb__ring {
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: var(--cyan);
+  border-right-color: rgba(52, 255, 234, 0.35);
+  animation: spin 9s linear infinite;
+}
+
+.orb__ring--2 {
+  inset: 0;
+  border-top-color: transparent;
+  border-bottom-color: var(--green);
+  border-left-color: rgba(70, 252, 176, 0.3);
+  animation-duration: 14s;
+  animation-direction: reverse;
+}
+
+.orb__planet {
+  position: absolute;
+  inset: 4%;
+  animation: spin 9s linear infinite;
+}
+
+.orb__planet::after {
+  content: "";
+  position: absolute;
+  top: 12%;
+  right: 12%;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 0 6px rgba(52, 255, 234, 0.2), 0 0 24px var(--cyan);
+}
+
+.orb__text {
+  position: relative;
+  font-size: clamp(34px, 9vw, 64px);
+  font-weight: 800;
+  letter-spacing: -1px;
+  background: linear-gradient(180deg, #fff 0%, var(--cyan) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Chấm sáng bay lên ---------- */
+.hero__dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero__dots span {
+  position: absolute;
+  left: var(--x);
+  bottom: -20px;
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: #4fc3dc;
+  box-shadow: 0 0 12px #4fc3dc, 0 0 30px #4fc3dc;
+  opacity: 0;
+  animation: rise var(--d) linear infinite;
+  animation-delay: var(--delay);
+}
+
+/* ---------- Thẻ dự án ---------- */
+.project-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+}
+
+.project-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px;
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  transition: transform 0.3s, background 0.3s, border-color 0.3s;
+}
+
+a.project-card:hover {
+  transform: translateY(-4px);
+  background: var(--bg-card-hover);
+  border-color: rgba(52, 255, 234, 0.5);
+}
+
+.project-card.is-soon {
+  background: transparent;
+  border-style: dashed;
+  color: var(--muted);
+}
+
+.project-card__icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(52, 255, 234, 0.12);
+  color: var(--cyan);
+}
+
+.project-card__icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.project-card__title {
+  margin-top: 6px;
+  font-size: 22px;
+}
+
+.project-card__desc {
+  color: var(--muted);
+  flex: 1;
+}
+
+.project-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--green);
+}
+
+.project-card__link svg {
+  width: 15px;
+  height: 15px;
+}
+
+.is-soon .project-card__link {
+  color: var(--muted);
+}
+
+/* ---------- Tab ---------- */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.tab {
+  flex: none;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-weight: 600;
+  color: var(--muted);
+  transition: background 0.2s, color 0.2s;
+}
+
+.tab:hover {
+  color: var(--ink);
+}
+
+.tab[aria-selected="true"] {
+  background: var(--cyan);
+  border-color: var(--cyan);
+  color: #02123a;
+}
+
+/* ---------- Thẻ kỹ năng ---------- */
+.skill-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr));
+}
+
+@media (max-width: 480px) {
+  .skill-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+.skill-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  transition: transform 0.25s, border-color 0.25s;
+}
+
+/* Thẻ kỹ năng "bật" ra lần lượt khi lướt tới, và mỗi lần đổi tab */
+.is-revealed > .skill-card {
+  animation: pop 0.45s ease both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+.skill-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(52, 255, 234, 0.5);
+}
+
+.skill-card__logo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.skill-card__logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Logo dạng ngang: hiện trọn, nền lấy từ "bg" trong data.js */
+.skill-card__logo.is-contain img {
+  object-fit: contain;
+}
+
+.skill-card__name {
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.skills-note {
+  padding: 24px;
+  border-radius: var(--radius);
+  border: 1px dashed var(--line);
+  color: var(--muted);
+  font-size: 18px;
+}
+
+/* ---------- Kỹ năng IT Support & An ninh mạng ---------- */
+.it-skills__head {
+  margin-top: clamp(44px, 7vw, 72px);
+  margin-bottom: 20px;
+}
+
+.it-skills__title {
+  font-size: clamp(24px, 3.6vw, 32px);
+}
+
+.it-skills__head .section__lead {
+  margin-top: 8px;
+}
+
+.it-skills {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+}
+
+.it-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px;
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  transition: border-color 0.25s, transform 0.25s;
+}
+
+.it-card:hover {
+  border-color: rgba(52, 255, 234, 0.45);
+  transform: translateY(-3px);
+}
+
+.it-card__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.it-card__head h4 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.it-card__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(52, 255, 234, 0.12);
+  color: var(--cyan);
+}
+
+.it-card__icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.it-card__list {
+  display: grid;
+  gap: 12px;
+}
+
+.it-card__list strong {
+  display: block;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.it-card__list span {
+  display: block;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.it-card__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.it-card__chips span {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(52, 255, 234, 0.35);
+  color: var(--cyan);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ---------- Slider logo chạy vô tận ---------- */
+.marquee {
+  margin-top: clamp(40px, 7vw, 72px);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.marquee__track {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  animation: marquee 50s linear infinite;
+}
+
+.marquee:hover .marquee__track {
+  animation-play-state: paused;
+}
+
+.marquee__track img {
+  height: 64px;
+  width: auto;
+  border-radius: 12px;
+}
+
+@media (max-width: 600px) {
+  .marquee__track img {
+    height: 48px;
+  }
+}
+
+/* ---------- Nút về đầu trang ---------- */
+.back-to-top {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #05113e;
+  border: 1px solid var(--line);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.3s, transform 0.3s, visibility 0.3s, background 0.2s;
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.back-to-top:hover {
+  background: var(--blue);
+}
+
+.back-to-top svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* ---------- Hiệu ứng hiện dần khi lướt tới (reveal.js) ----------
+   html.js được gắn sẵn trong <head>; không có JS thì mọi thứ vẫn hiện. */
+.js [data-reveal],
+.js [data-reveal-stagger] > * {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.8s ease, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.js [data-reveal="zoom"] {
+  transform: scale(0.88);
+}
+
+.js [data-reveal-stagger] > * {
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+
+.js [data-reveal].is-revealed,
+.js [data-reveal-stagger].is-revealed > * {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal],
+  .js [data-reveal-stagger] > * {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+@keyframes sweep {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes rise {
+  0% { transform: translateY(0) scale(0.3); opacity: 0; }
+  15% { opacity: 0.9; }
+  100% { transform: translateY(-110vh) scale(1); opacity: 0; }
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes marquee {
+  to { transform: translateX(calc(-50% - 8px)); }
+}

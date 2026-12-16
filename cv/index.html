@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My CV — Lê Nhất Quý</title>
+    <meta name="description" content="CV của Lê Nhất Quý — Front-end Web Developer." />
+    <meta name="theme-color" content="#f2f5f1" />
+    <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="../assets/img/favicon.png" type="image/png" sizes="64x64" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet" />
+
+    <!-- Trang CV có giao diện riêng: chỉ dùng cv.css, không dùng CSS của trang chính -->
+    <link rel="stylesheet" href="cv.css" />
+  </head>
+
+  <body data-title-key="cv.metaTitle">
+    <!-- Thanh nhỏ phía trên tờ CV -->
+    <div class="topbar">
+      <a class="topbar__link" href="../index.html">
+        <span data-icon="arrowLeft"></span>
+        <span data-i18n="cv.portfolio">View my portfolio</span>
+      </a>
+      <button class="topbar__lang" type="button">
+        <img src="../assets/img/flags/vn.png" alt="" width="24" height="16" />
+        <span data-i18n="cv.lang">VI</span>
+      </button>
+    </div>
+
+    <main class="sheet">
+      <!-- ========== Đầu CV ========== -->
+      <header class="sheet__head">
+        <h1 class="sheet__name">Lê Nhất Quý</h1>
+        <p class="sheet__role" data-i18n="cv.role">Front-end Web Developer</p>
+        <ul class="contact-row">
+          <li><span data-icon="pin"></span><span data-i18n="footer.location">Ho Chi Minh City, Vietnam</span></li>
+          <!-- Mạng xã hội lấy từ SITE.socials -->
+          <li class="contact-row__socials"><ul data-cv-socials></ul></li>
+        </ul>
+      </header>
+
+      <div class="sheet__body">
+        <!-- ========== Cột chính ========== -->
+        <div class="sheet__main">
+          <section class="block">
+            <h2 class="block__title" data-i18n="cv.sec.letter">Cover note</h2>
+            <p class="letter__hello" data-i18n="cv.title">Hello, HR team.</p>
+            <p data-i18n="cv.p1">I am a final-year IT student from Ho Chi Minh City.</p>
+            <p data-i18n="cv.p2">After 6 months of studying and building basic front-end web projects, I am looking for an internship where I can learn and grow.</p>
+            <p class="letter__thanks" data-i18n="cv.thanks">Thank you for your time.</p>
+          </section>
+
+          <section class="block">
+            <h2 class="block__title" data-i18n="cv.sec.full">Full CV</h2>
+            <p class="block__note" data-i18n="cv.fullNote">My detailed CV is on TopCV and as a PDF.</p>
+            <div class="cv-buttons">
+              <a class="cv-btn cv-btn--solid" data-cv-link="topcv" target="_blank" rel="noopener">
+                <span data-i18n="cv.topcv">View CV (TopCV)</span><span data-icon="external"></span>
+              </a>
+              <a class="cv-btn" data-cv-link="pdf" target="_blank" rel="noopener">
+                <span data-i18n="cv.pdf">CV as PDF</span><span data-icon="external"></span>
+              </a>
+            </div>
+          </section>
+
+          <section class="block">
+            <h2 class="block__title" data-i18n="cv.sec.projects">Projects</h2>
+            <!-- Lấy từ SITE.projects (chỉ dự án đã có link) -->
+            <ul class="project-list" data-cv-projects></ul>
+          </section>
+        </div>
+
+        <!-- ========== Cột phụ ========== -->
+        <aside class="sheet__side">
+          <section class="block">
+            <h2 class="block__title" data-i18n="cv.sec.skills">Skills</h2>
+            <!-- Lấy từ SITE.skills, chia theo nhóm -->
+            <div data-cv-skills></div>
+          </section>
+
+          <section class="block">
+            <h2 class="block__title" data-i18n="cv.sec.contact">Contact</h2>
+            <ul class="contact-list" data-cv-contact></ul>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <p class="page-foot">© <span data-year></span> Lê Nhất Quý</p>
+
+    <!-- Dữ liệu & ngôn ngữ dùng chung với trang chính; giao diện do cv.js lo -->
+    <script src="../assets/js/icons.js"></script>
+    <script src="../assets/js/data.js"></script>
+    <script src="../assets/js/i18n.js"></script>
+    <script src="cv.js"></script>
+  </body>
+</html>
