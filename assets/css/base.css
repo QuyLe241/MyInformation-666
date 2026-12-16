@@ -40,6 +40,9 @@
 }
 
 html {
+  /* Nền ngoài cùng trùng màu footer: khi kéo quá cuối trang (điện thoại,
+     touchpad) hoặc trang ngắn hơn màn hình, phần lộ ra vẫn cùng màu footer */
+  background: var(--bg-deep);
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 12px);
   -webkit-text-size-adjust: 100%;
