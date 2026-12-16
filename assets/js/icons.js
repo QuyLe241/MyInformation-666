@@ -1,53 +1,524 @@
 /* =========================================================
-   icons.js — bộ icon SVG dùng chung (thay cho Font Awesome)
-   Dùng trong HTML:  <span data-icon="github"></span>
-   Dùng trong JS:    SITE.icon("github")
-   Icon thương hiệu lấy từ Font Awesome Free (CC BY 4.0).
+   data.js — TOÀN BỘ NỘI DUNG CỦA TRANG NẰM Ở ĐÂY
+   Muốn thêm dự án, kỹ năng, mạng xã hội hay sửa câu chữ:
+   chỉ cần sửa file này, không cần đụng vào HTML/CSS.
    ========================================================= */
 window.SITE = window.SITE || {};
 
-(function () {
-  // Icon nét (stroke), khung 24x24
-  const line = (d) =>
-    `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-  // Icon khối (fill) với viewBox riêng
-  const solid = (box, d) =>
-    `<svg viewBox="${box}" fill="currentColor" aria-hidden="true"><path d="${d}"/></svg>`;
+/* ---------- Thông tin cá nhân ---------- */
+SITE.profile = {
+  name: "Lê Nhất Quý",
+  brand: "NQTech",
+  // Trang web hệ sinh thái NQTech (nút ở phần đầu trang chủ).
+  // Để trống "" thì nút vẫn hiện nhưng chưa bấm được; điền link là xong.
+  ecosystemUrl: "https://nqtech.vercel.app/",
+  cvLinks: {
+    topcv:
+      "https://www.topcv.vn/xem-cv/BwJWUAAHVQIHVQUADgZUWAcEU1cFV1MCVwQDAQc017",
+    pdf: "https://drive.google.com/file/d/1JgZ2dothEaaynczAbg8gHXd3MaiH0HFe/view",
+  },
+};
 
-  const icons = {
-    menu: line('<path d="M4 7h16M4 12h16M4 17h16"/>'),
-    close: line('<path d="M6 6l12 12M18 6L6 18"/>'),
-    arrowUp: line('<path d="M12 19V5M5 12l7-7 7 7"/>'),
-    arrowDown: line('<path d="M12 5v14M5 12l7 7 7-7"/>'),
-    arrowLeft: line('<path d="M19 12H5M12 19l-7-7 7-7"/>'),
-    monitor: line('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'),
-    network: line('<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-2h12v2"/>'),
-    lock: line('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
-    cap: line('<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6"/>'),
-    shield: line('<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>'),
-    pin: line('<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'),
-    external: line('<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>'),
-    home: line('<path d="M3 11l9-7 9 7M5 10v10h14V10"/>'),
-    file: line('<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>'),
-    briefcase: line('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/>'),
-    bag: line('<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'),
-    spark: line('<path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/>'),
-    team: line('<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 20c0-2.5 1-4.5 3.5-4.5S22 17.5 22 20"/>'),
-    code: line('<path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/>'),
+/* ---------- Mạng xã hội ----------
+   icon: tên icon trong icons.js
+   Thêm TikTok / Instagram: bỏ comment và điền link thật. */
+SITE.socials = [
+  {
+    name: "LinkedIn",
+    icon: "linkedin",
+    url: "https://www.linkedin.com/in/quy-le-2a28a2336/",
+  },
+  {
+    name: "Facebook",
+    icon: "facebook",
+    url: "https://www.facebook.com/profile.php?id=100087758182600",
+  },
+  { name: "GitHub", icon: "github", url: "https://github.com/QuyLe241" },
+  // { name: "TikTok", icon: "tiktok", url: "https://www.tiktok.com/@..." },
+  // { name: "Instagram", icon: "instagram", url: "https://www.instagram.com/..." },
+];
 
-    github: solid("0 0 496 512", "M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3 .3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5 .3-6.2 2.3zm44.2-1.7c-2.9 .7-4.9 2.6-4.6 4.9 .3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8z"),
-    linkedin: solid("0 0 448 512", "M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"),
-    facebook: solid("0 0 512 512", "M512 256C512 114.6 397.4 0 256 0S0 114.6 0 256C0 376 82.7 476.8 194.2 504.5V334.2H141.4V256h52.8V222.3c0-87.1 39.4-127.5 125-127.5c16.2 0 44.2 3.2 55.7 6.4V172c-6-.6-16.5-1-29.6-1c-42 0-58.2 15.9-58.2 57.2V256h83.6l-14.4 78.2H287V510.1C413.8 494.8 512 386.9 512 256h0z"),
-    tiktok: solid("0 0 448 512", "M448 209.9a210.1 210.1 0 0 1 -122.8-39.3V349.4A162.6 162.6 0 1 1 185 188.3V278.2a74.6 74.6 0 1 0 52.2 71.2V0l88 0a121.2 121.2 0 0 0 1.9 22.2h0A122.2 122.2 0 0 0 381 102.4a121.4 121.4 0 0 0 67 20.1z"),
-    instagram: line('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/>'),
-  };
+/* ---------- Cột "Links" ở cuối trang ----------
+   url: ""  → hiện chữ nhưng chưa bấm được. Điền link vào là xong. */
+SITE.footerLinks = [
+  { label: { en: "Home", vi: "Trang chủ" }, url: "index.html" },
+  { label: "LinkedIn", url: "https://www.linkedin.com/in/quy-le-2a28a2336/" },
+  {
+    label: "Facebook",
+    url: "https://www.facebook.com/profile.php?id=100087758182600",
+  },
+  { label: "Github", url: "https://github.com/QuyLe241" },
+  { label: "Instagram", url: "" },
+  { label: "Tiktok", url: "" },
+  { label: "Blog", url: "" },
+  { label: "Youtube", url: "" },
+];
 
-  SITE.icon = (name) => icons[name] || "";
+/* ---------- Phần "Vũ trụ NQTech" (giữa giới thiệu và dự án) ----------
+   Hệ mặt trời đang quay + 3 thẻ ngôi sao bên dưới.
+   Nút "Xem ngay" của mỗi ngôi sao mở url (để "" thì nút chưa bấm được).
+   color: màu ánh sáng của ngôi sao. Tối đa 3 ngôi sao. */
+SITE.cosmos = [
+  {
+    title: { en: "NQTech ecosystem", vi: "Hệ sinh thái NQTech" },
+    desc: {
+      en: "Websites for every kind of shop",
+      vi: "Website cho mọi mô hình kinh doanh",
+    },
+    url: SITE.profile.ecosystemUrl, // dùng chung link với nút ở phần đầu trang
+    color: "#22c55e",
+  },
+  {
+    title: { en: "12 Zodiac signs", vi: "12 cung hoàng đạo" },
+    desc: {
+      en: "Explore the zodiac constellations",
+      vi: "Khám phá các chòm sao hoàng đạo",
+    },
+    url: "https://nqtech12cunghoangdao.vercel.app/",
+    color: "#a78bfa",
+  },
+  {
+    title: { en: "Mystery star", vi: "Ngôi sao bí ẩn" },
+    desc: {
+      en: "Everyone becomes a star as an NQTech customer",
+      vi: "Ai cũng là một ngôi sao khi là khách hàng của NQTech",
+    },
+    url: "",
+    color: "#fbbf24",
+    mystery: true,
+  },
+];
 
-  // Gắn icon cho mọi phần tử có data-icon
-  SITE.renderIcons = (root = document) => {
-    root.querySelectorAll("[data-icon]").forEach((el) => {
-      el.innerHTML = SITE.icon(el.dataset.icon);
-    });
-  };
-})();
+/* ---------- Dự án ----------
+   url: null  → thẻ hiển thị "Đang cập nhật" và không bấm được. */
+SITE.projects = [
+  {
+    title: "Fiverr",
+    icon: "briefcase",
+    url: "https://lnq-fiverrproject-clone.vercel.app/",
+    desc: {
+      en: "A freelance job marketplace, built with ReactJS.",
+      vi: "Trang web về công việc, viết bằng ReactJS.",
+    },
+  },
+  {
+    title: { en: "12 Zodiac signs", vi: "12 cung hoàng đạo" },
+    icon: "star",
+    url: "https://nqtech12cunghoangdao.vercel.app/",
+    desc: {
+      en: "Explore the 12 zodiac constellations in 3D.",
+      vi: "Khám phá 12 chòm sao hoàng đạo trong không gian 3D.",
+    },
+  },
+  {
+    title: { en: "Fashion", vi: "Web thời trang" },
+    icon: "shirt",
+    url: "https://fashion-mot.vercel.app/",
+    desc: { en: "A fashion store website.", vi: "Trang web bán thời trang." },
+  },
+  {
+    title: { en: "Drinks", vi: "Web nước uống" },
+    icon: "cup",
+    url: "https://drinksweb-zeta.vercel.app/",
+    desc: {
+      en: "A website for a drinks shop.",
+      vi: "Trang web cho quán nước uống.",
+    },
+  },
+  {
+    title: "Shoes Shop",
+    icon: "bag",
+    url: "https://shop-project8386.vercel.app/",
+    desc: { en: "An online shoe store.", vi: "Trang web bán giày." },
+  },
+  {
+    title: { en: "Beauty", vi: "Web làm đẹp" },
+    icon: "flower",
+    url: "https://beauty-mot.vercel.app/",
+    desc: { en: "A beauty website.", vi: "Trang web về làm đẹp." },
+  },
+  {
+    title: { en: "New project", vi: "Dự án mới" },
+    icon: "code",
+    url: null,
+    desc: { en: "Coming soon...", vi: "Đang cập nhật..." },
+  },
+];
+
+/* ---------- Kỹ năng ----------
+   group: "frontend" | "tools" | "backend"  (dùng cho các tab lọc)
+   img:   tên file trong assets/img/skills/
+   bg:    (tuỳ chọn) màu nền cho logo dạng ngang, để logo
+          hiện trọn vẹn thay vì bị cắt */
+SITE.skills = [
+  { name: "HTML", img: "html.png", group: "frontend" },
+  { name: "CSS", img: "css.png", group: "frontend" },
+  { name: "JavaScript", img: "javascript.png", group: "frontend" },
+  {
+    name: "TypeScript",
+    img: "typescript.png",
+    group: "frontend",
+    bg: "#037acc",
+  },
+  { name: "ReactJS", img: "react.png", group: "frontend" },
+  {
+    name: "Redux Toolkit",
+    img: "redux-toolkit.png",
+    group: "frontend",
+    bg: "#553e83",
+  },
+  {
+    name: "React Router",
+    img: "react-router.png",
+    group: "frontend",
+    bg: "#121212",
+  },
+  { name: "Bootstrap", img: "bootstrap.png", group: "frontend" },
+  { name: "Tailwind CSS", img: "tailwind.png", group: "frontend" },
+  { name: "Sass", img: "sass.png", group: "frontend" },
+  {
+    name: "Ant Design",
+    img: "ant-design.png",
+    group: "frontend",
+    bg: "#000000",
+  },
+  { name: "Axios", img: "axios.png", group: "tools" },
+  { name: "API", img: "api.png", group: "tools", bg: "#022542" },
+  { name: "GitHub", img: "github.png", group: "tools" },
+  { name: "SQL", img: "sql.svg", group: "backend" },
+];
+
+/* ---------- Kỹ năng IT Support & An ninh mạng (lấy từ CV IT Support / Helpdesk) ----------
+   Mỗi nhóm: icon (trong icons.js), tiêu đề, danh sách mục.
+   Mỗi mục có thể có: name (tên), desc (mô tả { en, vi }), chips (các thẻ ngắn),
+   short (tên ngắn dùng làm thẻ ở trang CV, nếu khác name). */
+SITE.itSkills = [
+  {
+    icon: "monitor",
+    title: {
+      en: "Operating Systems & Virtualization",
+      vi: "Hệ điều hành & Ảo hoá",
+    },
+    items: [
+      {
+        name: "Windows 10/11",
+        desc: {
+          en: "Basic system configuration and troubleshooting.",
+          vi: "Cấu hình hệ thống cơ bản và xử lý sự cố.",
+        },
+      },
+      {
+        name: "Windows Server 2016/2019/2022",
+        desc: {
+          en: "Familiar with server administration concepts.",
+          vi: "Nắm được các khái niệm quản trị máy chủ.",
+        },
+      },
+      {
+        name: "VMware",
+        desc: {
+          en: "Hands-on experience creating and configuring virtual machines for networking labs.",
+          vi: "Thực hành tạo và cấu hình máy ảo cho các bài lab mạng.",
+        },
+      },
+      {
+        name: "Linux",
+        desc: {
+          en: "Basic familiarity with Linux environments.",
+          vi: "Làm quen cơ bản với môi trường Linux.",
+        },
+      },
+    ],
+  },
+  {
+    icon: "network",
+    title: { en: "Networking & Infrastructure", vi: "Mạng & Hạ tầng" },
+    items: [
+      {
+        chips: [
+          "TCP/IP",
+          "IPv4",
+          "Subnetting",
+          "DNS",
+          "DHCP",
+          "NAT",
+          "LAN/WAN",
+        ],
+      },
+      {
+        name: "Ping · Tracert · Netstat",
+        desc: {
+          en: "Network troubleshooting with command-line tools.",
+          vi: "Xử lý sự cố mạng bằng các công cụ dòng lệnh.",
+        },
+      },
+      {
+        name: "VLAN · DMZ",
+        desc: {
+          en: "Understanding of VLAN, DMZ and network segmentation.",
+          vi: "Hiểu về VLAN, DMZ và phân đoạn mạng.",
+        },
+      },
+    ],
+  },
+  {
+    icon: "shield",
+    title: { en: "Network Security", vi: "An ninh mạng" },
+    items: [
+      {
+        name: "pfSense",
+        desc: {
+          en: "Hands-on experience configuring firewall rules, NAT and network interfaces.",
+          vi: "Thực hành cấu hình firewall rule, NAT và các interface mạng.",
+        },
+      },
+      {
+        name: "OpenVPN",
+        desc: {
+          en: "Hands-on experience setting up a VPN lab and configuring certificates.",
+          vi: "Thực hành dựng lab VPN và cấu hình chứng chỉ.",
+        },
+      },
+      {
+        name: "Snort",
+        desc: {
+          en: "Basic knowledge of IDS/IPS and intrusion detection rules.",
+          vi: "Kiến thức cơ bản về IDS/IPS và luật phát hiện xâm nhập.",
+        },
+      },
+      {
+        name: "Cloudflare Zero Trust",
+        desc: {
+          en: "Familiar with Zero Trust, Cloudflare Tunnel and WARP concepts.",
+          vi: "Nắm được khái niệm Zero Trust, Cloudflare Tunnel và WARP.",
+        },
+      },
+    ],
+  },
+  {
+    icon: "team",
+    title: {
+      en: "System & Identity Management",
+      vi: "Quản lý hệ thống & Định danh",
+    },
+    items: [
+      {
+        name: "Active Directory",
+        desc: {
+          en: "Familiar with centralized identity and access management concepts.",
+          vi: "Nắm được khái niệm quản lý định danh và truy cập tập trung.",
+        },
+      },
+      {
+        name: "LDAP & Kerberos",
+        desc: {
+          en: "Understanding of authentication and directory services.",
+          vi: "Hiểu về dịch vụ xác thực và dịch vụ thư mục.",
+        },
+      },
+      {
+        name: {
+          en: "User Account Management",
+          vi: "Quản lý tài khoản người dùng",
+        },
+        desc: {
+          en: "Basic knowledge of user authentication, authorization and access control.",
+          vi: "Kiến thức cơ bản về xác thực, phân quyền và kiểm soát truy cập.",
+        },
+      },
+    ],
+  },
+  {
+    icon: "lock",
+    title: { en: "Security Fundamentals", vi: "Nền tảng bảo mật" },
+    items: [
+      { chips: ["Authentication", "Authorization", "MFA", "2FA"] },
+      {
+        name: "HTTPS · SSL/TLS · RSA",
+        desc: {
+          en: "Basic understanding of HTTPS, SSL/TLS, RSA, hashing and salt.",
+          vi: "Hiểu cơ bản về HTTPS, SSL/TLS, RSA, hashing và salt.",
+        },
+      },
+      {
+        name: { en: "Common attacks", vi: "Các kiểu tấn công phổ biến" },
+        short: "Malware · Phishing · MITM",
+        desc: {
+          en: "Basic knowledge of malware, phishing, social engineering and MITM attacks.",
+          vi: "Kiến thức cơ bản về malware, phishing, social engineering và tấn công MITM.",
+        },
+      },
+    ],
+  },
+  {
+    icon: "spark",
+    title: { en: "Soft Skills", vi: "Kỹ năng mềm" },
+    items: [
+      { name: { en: "Eagerness to learn", vi: "Ham học hỏi" } },
+      { name: { en: "Problem-solving", vi: "Giải quyết vấn đề" } },
+      { name: { en: "Responsibility", vi: "Tinh thần trách nhiệm" } },
+    ],
+  },
+];
+
+/* ---------- Câu chữ song ngữ ----------
+   Trong HTML: <span data-i18n="nav.home"></span>
+   Thêm ngôn ngữ mới: thêm một khối giống "en" / "vi". */
+SITE.i18n = {
+  en: {
+    "meta.title": "Lê Nhất Quý — Web Developer",
+    "nav.home": "Home",
+    "nav.about": "About",
+    "nav.projects": "Projects",
+    "nav.skills": "Skills",
+    "nav.cv": "My CV",
+    "nav.menu": "Menu",
+    "lang.label": "Tiếng Việt",
+    "intro.skip": "Skip",
+    "hero.hello": "Hello, I am",
+    "hero.typed": ["LE NHAT QUY", "a Web Developer"],
+    "hero.role": "Front-end web developer · Ho Chi Minh City, Vietnam",
+    "hero.ctaProjects": "See my projects",
+    "hero.ecosystem": "Go to NQTech ecosystem",
+    "cosmos.title": "NQTech universe",
+    "cosmos.lead": "Every star is a website waiting to be explored.",
+    "cosmos.view": "View now",
+    "about.title": "About me",
+    "about.lead":
+      "I'm Lê Nhất Quý, founder of NQTech. I studied Information Technology, majoring in Information Security – Cybersecurity, and graduated with a Bachelor's degree from Van Hien University, Ho Chi Minh City.",
+    "about.roleLabel": "Role",
+    "about.role": "Founder of NQTech",
+    "about.degreeLabel": "Degree",
+    "about.degree": "Bachelor of Information Technology",
+    "about.majorLabel": "Major",
+    "about.major": "Information Security – Cybersecurity",
+    "about.studyLabel": "Studied in",
+    "about.study": "Van Hien University, Ho Chi Minh City",
+    "about.hometownLabel": "Hometown",
+    "about.hometown": "Tây Ninh",
+    "about.city.tag": "Where I studied",
+    "about.city.title": "Ho Chi Minh City",
+    "about.city.text":
+      "A young, vibrant and beautiful city: Ba Son Bridge glowing over the Thu Thiem lawn, with Bitexco and the skyline lighting up every night.",
+    "about.city.alt":
+      "Illustration of Ho Chi Minh City at night seen from the Thu Thiem lawn, with the glowing Ba Son Bridge, Bitexco Tower and the skyline",
+    "about.home.tag": "My hometown",
+    "about.home.title": "Tây Ninh",
+    "about.home.text":
+      "A beautiful land: majestic Bà Đen Mountain, vast rice fields and kites flying in the afternoon breeze.",
+    "about.home.alt":
+      "Illustration of Tây Ninh with Bà Đen Mountain, rice fields, sugar palms and kites",
+    "projects.title": "Projects",
+    "projects.lead": "Websites I have built and deployed.",
+    "projects.visit": "Visit site",
+    "skills.title": "Skills",
+    "skills.lead": "Tools and technologies I work with.",
+    "skills.tab.all": "All",
+    "skills.tab.frontend": "Front-end",
+    "skills.tab.tools": "Tools",
+    "skills.tab.backend": "Back-end",
+    "skills.learning": "Currently learning.",
+    "skills.itTitle": "IT Support & Cybersecurity",
+    "skills.itLead":
+      "Systems, networking and security knowledge from my Information Security – Cybersecurity major.",
+    "footer.location": "Ho Chi Minh City, Vietnam",
+    "footer.links": "Links",
+    "footer.projects": "Projects",
+    top: "Back to top",
+    "cv.metaTitle": "My CV — Lê Nhất Quý",
+    "cv.title": "Hello, HR team.",
+    "cv.p1": "I am a final-year IT student from Ho Chi Minh City.",
+    "cv.p2":
+      "After 6 months of studying and building basic front-end web projects, I am looking for an internship where I can learn and grow.",
+    "cv.topcv": "View CV (TopCV)",
+    "cv.pdf": "CV as PDF",
+    "cv.thanks": "Thank you for your time.",
+    "cv.role": "Front-end Web Developer",
+    "cv.lang": "VI",
+    "cv.sec.letter": "Cover note",
+    "cv.sec.projects": "Projects",
+    "cv.sec.skills": "Skills",
+    "cv.sec.full": "Full CV",
+    "cv.sec.contact": "Contact",
+    "cv.fullNote": "My detailed CV is on TopCV and as a PDF.",
+    "cv.portfolio": "View my portfolio",
+  },
+  vi: {
+    "meta.title": "Lê Nhất Quý — Web Developer",
+    "nav.home": "Trang chủ",
+    "nav.about": "Về tôi",
+    "nav.projects": "Dự án",
+    "nav.skills": "Kỹ năng",
+    "nav.cv": "CV của tôi",
+    "nav.menu": "Menu",
+    "lang.label": "English",
+    "intro.skip": "Bỏ qua",
+    "hero.hello": "Xin chào, tôi là",
+    "hero.typed": ["LÊ NHẤT QUÝ", "Web Developer"],
+    "hero.role": "Lập trình viên front-end · TP. Hồ Chí Minh, Việt Nam",
+    "hero.ctaProjects": "Xem dự án",
+    "hero.ecosystem": "Đi đến hệ sinh thái NQTech",
+    "cosmos.title": "Vũ trụ NQTech",
+    "cosmos.lead": "Mỗi ngôi sao là một trang web đang chờ bạn khám phá.",
+    "cosmos.view": "Xem ngay",
+    "about.title": "Về tôi",
+    "about.lead":
+      "Tôi là Lê Nhất Quý, founder của NQTech. Tôi là cử nhân ngành Công nghệ Thông tin, chuyên ngành An toàn thông tin – An ninh mạng, tốt nghiệp cử nhân tại Trường Đại học Văn Hiến, TP. Hồ Chí Minh.",
+    "about.roleLabel": "Vai trò",
+    "about.role": "Founder của NQTech",
+    "about.degreeLabel": "Học vị",
+    "about.degree": "Cử nhân Công nghệ Thông tin",
+    "about.majorLabel": "Chuyên ngành",
+    "about.major": "An toàn thông tin – An ninh mạng",
+    "about.studyLabel": "Nơi học tập",
+    "about.study": "Trường Đại học Văn Hiến, TP. Hồ Chí Minh",
+    "about.hometownLabel": "Quê hương",
+    "about.hometown": "Tây Ninh",
+    "about.city.tag": "Nơi tôi học tập",
+    "about.city.title": "TP. Hồ Chí Minh",
+    "about.city.text":
+      "Một thành phố trẻ, năng động và rất đẹp: cầu Ba Son rực sáng bên bãi cỏ Thủ Thiêm, Bitexco và những toà nhà lung linh mỗi tối.",
+    "about.city.alt":
+      "Tranh TP. Hồ Chí Minh về đêm nhìn từ bãi cỏ Thủ Thiêm, với cầu Ba Son rực sáng, tháp Bitexco và các toà cao tầng",
+    "about.home.tag": "Quê hương tôi",
+    "about.home.title": "Tây Ninh",
+    "about.home.text":
+      "Một vùng đất rất đẹp: núi Bà Đen sừng sững, những cánh đồng lúa rộng lớn và những cánh diều bay trong gió chiều.",
+    "about.home.alt":
+      "Tranh Tây Ninh với núi Bà Đen, cánh đồng lúa, cây thốt nốt và những cánh diều",
+    "projects.title": "Dự án",
+    "projects.lead": "Những trang web tôi đã làm và đưa lên mạng.",
+    "projects.visit": "Xem trang",
+    "skills.title": "Kỹ năng",
+    "skills.lead": "Công nghệ và công cụ tôi sử dụng.",
+    "skills.tab.all": "Tất cả",
+    "skills.tab.frontend": "Front-end",
+    "skills.tab.tools": "Công cụ",
+    "skills.tab.backend": "Back-end",
+    "skills.learning": "Đang học tập.",
+    "skills.itTitle": "IT Support & An ninh mạng",
+    "skills.itLead":
+      "Kiến thức hệ thống, mạng và bảo mật từ chuyên ngành An toàn thông tin – An ninh mạng.",
+    "footer.location": "TP. Hồ Chí Minh, Việt Nam",
+    "footer.links": "Liên kết",
+    "footer.projects": "Dự án",
+    top: "Về đầu trang",
+    "cv.metaTitle": "CV — Lê Nhất Quý",
+    "cv.title": "Xin chào anh chị HR.",
+    "cv.p1": "Em là sinh viên IT năm 4 đến từ thành phố Hồ Chí Minh.",
+    "cv.p2":
+      "Sau 6 tháng học tập và thực hành làm các dự án front-end web cơ bản, em mong muốn tìm được một nơi thực tập để học hỏi và phát triển bản thân.",
+    "cv.topcv": "Xem CV (TopCV)",
+    "cv.pdf": "CV bản PDF",
+    "cv.thanks": "Em cảm ơn anh chị đã quan tâm.",
+    "cv.role": "Lập trình viên Front-end",
+    "cv.lang": "EN",
+    "cv.sec.letter": "Lời chào",
+    "cv.sec.projects": "Dự án",
+    "cv.sec.skills": "Kỹ năng",
+    "cv.sec.full": "CV đầy đủ",
+    "cv.sec.contact": "Liên hệ",
+    "cv.fullNote": "CV chi tiết của em có trên TopCV và bản PDF.",
+    "cv.portfolio": "Xem portfolio của em",
+  },
+};
