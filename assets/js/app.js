@@ -21,21 +21,37 @@
     };
 
     setOpen(false);
-    toggle.addEventListener("click", () => setOpen(!nav.classList.contains("is-open")));
-    $$("a", nav).forEach((a) => a.addEventListener("click", () => setOpen(false)));
-    document.addEventListener("keydown", (e) => e.key === "Escape" && setOpen(false));
-    matchMedia("(min-width: 821px)").addEventListener("change", (e) => e.matches && setOpen(false));
+    toggle.addEventListener("click", () =>
+      setOpen(!nav.classList.contains("is-open")),
+    );
+    $$("a", nav).forEach((a) =>
+      a.addEventListener("click", () => setOpen(false)),
+    );
+    document.addEventListener(
+      "keydown",
+      (e) => e.key === "Escape" && setOpen(false),
+    );
+    matchMedia("(min-width: 821px)").addEventListener(
+      "change",
+      (e) => e.matches && setOpen(false),
+    );
   }
 
-  /* ---------- Nút về đầu trang (hiện khi cuộn xuống) ---------- */
+  /* ---------- Header có nền khi lướt xuống + nút về đầu trang ---------- */
   function initScroll() {
+    const header = $(".site-header");
     const topBtn = $(".back-to-top");
     const onScroll = () => {
-      topBtn && topBtn.classList.toggle("is-visible", window.scrollY > 400);
+      const y = window.scrollY;
+      header && header.classList.toggle("is-scrolled", y > 10);
+      topBtn && topBtn.classList.toggle("is-visible", y > 400);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
-    topBtn && topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    topBtn &&
+      topBtn.addEventListener("click", () =>
+        window.scrollTo({ top: 0, behavior: "smooth" }),
+      );
   }
 
   /* ---------- Nút đổi ngôn ngữ ---------- */
@@ -57,7 +73,8 @@
     $$("[data-socials]").forEach((list) => {
       list.innerHTML = SITE.socials
         .map(
-          (s) => `<li><a href="${s.url}" target="_blank" rel="noopener" aria-label="${s.name}" title="${s.name}">${SITE.icon(s.icon)}</a></li>`
+          (s) =>
+            `<li><a href="${s.url}" target="_blank" rel="noopener" aria-label="${s.name}" title="${s.name}">${SITE.icon(s.icon)}</a></li>`,
         )
         .join("");
     });
@@ -68,7 +85,10 @@
     $$("[data-footer-projects]").forEach((list) => {
       list.innerHTML = SITE.projects
         .filter((p) => p.url)
-        .map((p) => `<li><a href="${p.url}" target="_blank" rel="noopener">${lang.pick(p.title)}</a></li>`)
+        .map(
+          (p) =>
+            `<li><a href="${p.url}" target="_blank" rel="noopener">${lang.pick(p.title)}</a></li>`,
+        )
         .join("");
     });
     // Link chưa có url → chỉ hiện chữ, điền url trong data.js là thành link
@@ -77,12 +97,16 @@
         .map((l) => {
           const label = lang.pick(l.label);
           if (!l.url) return `<li><span class="is-empty">${label}</span></li>`;
-          const external = /^https?:/.test(l.url) ? ' target="_blank" rel="noopener"' : "";
+          const external = /^https?:/.test(l.url)
+            ? ' target="_blank" rel="noopener"'
+            : "";
           return `<li><a href="${l.url}"${external}>${label}</a></li>`;
         })
         .join("");
     });
-    $$("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
+    $$("[data-year]").forEach(
+      (el) => (el.textContent = new Date().getFullYear()),
+    );
   }
 
   /* ---------- Khởi động ---------- */
